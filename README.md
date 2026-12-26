@@ -77,7 +77,7 @@ docker compose restart api && docker compose up -d --wait
 curl -s http://localhost:8000/threads/demo
 ```
 
-Interactive API docs: <http://localhost:8000/docs>. Stop everything with `docker compose down -v`.
+Interactive API docs: <http://localhost:8000/docs>. Use `make down` to stop the stack and keep database threads for the next start. Use `make reset` only when you intend to delete the local Compose volumes, including database and downloaded Ollama data.
 
 ## Use a real model
 
@@ -192,7 +192,9 @@ swarmops/
 - The Postgres credentials in `.env.example`, compose and CI are local placeholders. Change them
   for any shared environment.
 - The calculator parses expressions with `ast` instead of `eval`, so model-generated input cannot
-  execute code.
+  execute code. It also caps every integer result at 4096 bits (checked before a power is
+  computed), so a short input such as `(((9**99)**99)**99)**99` is rejected instead of pinning
+  the CPU and freezing the API.
 
 ## Design decisions
 
