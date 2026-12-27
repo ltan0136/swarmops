@@ -157,6 +157,18 @@ With the default offline model the prompt axis is flat by construction (it ignor
 the run doubles as an A/A check; point `LLM_PROVIDER` at a real model to measure prompt effects.
 Design and failure modes: [ADR 0004](docs/adr/0004-replay-2x2-eval.md).
 
+## Does a playbook survive team turnover? / 团队换人后，经验还能传下来吗？
+
+```sh
+python -m swarmops.evals.succession evals/data/old_traffic.jsonl evals/data/new_traffic.jsonl --challenger evals/prompts/v2_cautious.json
+```
+
+Supply two or more chronological batches with distinct episode IDs. Every episode runs in fresh swarms under both playbooks. A successor inherits only the previous choice. A challenger needs at least two paired gains by default and no losses or inconclusive comparisons. A regression or inconclusive evidence retires it for the next batch. No live tool fallback. Repeated normalized inputs are excluded. The output names gains, losses and inconclusive episodes separately and leaves out prompts, inputs, model answers and tool returns.
+
+Use the default offline provider first. The scripted model ignores prompt changes, so expect a control run with no demonstrated transfer. A configured external model will receive the requests and replayed tool outputs. The Python API accepts a different model factory per generation. Fresh objects alone do not imply a different model. When inherited and cold methods match they share one observation. This evaluates a choice between two supplied methods, without learning weights or changing production routing.
+
+按时间顺序输入多批回放记录。每一代只继承上一代选出的工作方法，当前批次的表现只能影响下一代。报告将收益、退步和无法判定的任务分开列出。默认离线模型不响应提示变化，适合作为零收益对照。若配置外部模型，请先确认回放数据可以发送给该服务。
+
 ## Project layout
 
 ```
