@@ -1,8 +1,10 @@
-# SwarmOps
+<p align="center"><strong>简体中文</strong> · <a href="README.md">English</a></p>
+
+<h1 align="center">
+  <img src="assets/swarmops-wordmark.png" width="480" alt="SwarmOps — 小蜜蜂正在给字母 S 拼上蜂巢">
+</h1>
 
 **跑在云原生基础设施上的 Agent 原生蜂群。** Agent 负责决定“做什么”，平台负责让它“跑得稳”。
-
-[English](README.md)
 
 - **Agent 原生层：** 基于 [LangGraph](https://github.com/langchain-ai/langgraph) 的三智能体蜂群（planner、executor、reviewer），沿显式定义的边互相交接控制权（handoff）。
 - **云原生层：** 异步 FastAPI 服务；Postgres checkpointer，保证每段对话在重启后依然存在；带健康检查的容器；CI 会把整套服务真正启动起来做冒烟测试。

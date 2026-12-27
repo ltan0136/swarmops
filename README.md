@@ -1,4 +1,8 @@
-# SwarmOps
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong>English</strong></p>
+
+<h1 align="center">
+  <img src="assets/swarmops-wordmark.png" width="480" alt="SwarmOps — A bee adds a honeycomb cell to the S">
+</h1>
 
 [![ci](https://github.com/ltan0136/swarmops/actions/workflows/ci.yml/badge.svg)](https://github.com/ltan0136/swarmops/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
@@ -6,8 +10,6 @@
 
 **An agent-native swarm on cloud-native infrastructure.** Agents decide *what to do*;
 the platform keeps them *running*.
-
-[中文说明](README.zh-CN.md)
 
 - **Agent-native layer:** a [LangGraph](https://github.com/langchain-ai/langgraph) swarm of three
   agents (planner, executor, reviewer) that hand control to each other along explicit edges.
